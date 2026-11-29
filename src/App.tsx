@@ -6,7 +6,7 @@ import Login from './pages/Login';
 import Register from './pages/Register';
 import MapPage from './pages/Map';
 import Settings from './pages/Settings';
-import { MapPin, LayoutDashboard, Home as HomeIcon, AlertTriangle, LogIn, UserPlus, Settings as SettingsIcon } from 'lucide-react';
+import { MapPin, LayoutDashboard, Home as HomeIcon, AlertTriangle, LogIn, UserPlus } from 'lucide-react';
 
 const ProtectedRoute = ({ children }: { children: React.ReactNode }) => {
   return isAuthenticated() ? <>{children}</> : <Navigate to="/login" replace />;
@@ -38,6 +38,7 @@ export default function App() {
             <Link to="/" className="flex items-center gap-1 hover:text-imperial-blue"><HomeIcon className="w-4 h-4"/> Home</Link>
             <Link to="/report" className="flex items-center gap-1 hover:text-imperial-blue"><AlertTriangle className="w-4 h-4"/> Report Issue</Link>
             <Link to="/map" className="flex items-center gap-1 hover:text-imperial-blue"><MapPin className="w-4 h-4"/> Explore Map</Link>
+            <Link to="/settings" className="flex items-center gap-1 hover:text-imperial-blue">Settings</Link>
             {isAuthenticated() ? (
               <Link to="/dashboard" className="flex items-center gap-1 hover:text-imperial-blue"><LayoutDashboard className="w-4 h-4"/> My Reports</Link>
             ) : (
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/report" element={<ProtectedRoute><ReportWizard /></ProtectedRoute>} />
             <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
             <Route path="/map" element={<MapPage />} />
+            <Route path="/settings" element={<Settings />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
           </Routes>

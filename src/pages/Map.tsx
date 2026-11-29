@@ -1,8 +1,8 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import { getReports } from '../utils/storage';
 import { getGoogleMapsKey } from '../utils/config';
-import { MapPin } from 'lucide-react';
+import 'leaflet/dist/leaflet.css';
 
 export default function MapPage() {
   const reports = getReports();
@@ -69,8 +69,8 @@ export default function MapPage() {
         {useGoogle && getGoogleMapsKey() ? (
           <div ref={mapRef} style={{ height: '100%', width: '100%' }} />
         ) : (
-          <MapContainer center={[12.9716, 77.5946]} zoom={12} style={{ height: '100%', width: '100%' }}>
-            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" attribution='&copy; OpenStreetMap contributors' />
+          <MapContainer {...({ center: [12.9716, 77.5946], zoom: 12, style: { height: '600px', width: '100%' } } as any)}>
+            <TileLayer {...({ url: "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", attribution: '&copy; OpenStreetMap contributors' } as any)} />
             {filtered.map(r => (
               <Marker key={r.id} position={[r.location.lat, r.location.lng]}>
                 <Popup>

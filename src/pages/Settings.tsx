@@ -1,12 +1,10 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from 'react';
 import { getGoogleMapsKey, setGoogleMapsKey, hasGoogleMapsKey } from '../utils/config';
 import { Key, MapPin, Save, CheckCircle } from 'lucide-react';
 
 export default function Settings() {
   const [key, setKey] = useState(getGoogleMapsKey());
   const [saved, setSaved] = useState(false);
-  const navigate = useNavigate();
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();

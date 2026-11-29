@@ -1,22 +1,20 @@
-const GOOGLE_MAPS_KEY = 'nammaguard_google_maps_key';
-
 export const getGoogleMapsKey = (): string => {
   try {
-    const stored = localStorage.getItem(GOOGLE_MAPS_KEY);
+    const stored = localStorage.getItem('nammaguard_google_maps_key');
     if (stored) return stored;
-    // Fallback to Vite env variable
-    return import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
+
+    // Use type assertion to avoid TS errors with import.meta
+    const env = (import.meta as any).env;
+    return env?.VITE_GOOGLE_MAPS_API_KEY || '';
   } catch {
-    return import.meta.env.VITE_GOOGLE_MAPS_API_KEY || '';
+    return '';
   }
 };
 
 export const setGoogleMapsKey = (key: string): void => {
   try {
-    localStorage.setItem(GOOGLE_MAPS_KEY, key);
-  } catch {
-    // ignore
-  }
+    localStorage.setItem('nammaguard_google_maps_key', key);
+  } catch {}
 };
 
 export const hasGoogleMapsKey = (): boolean => {
